@@ -1,0 +1,129 @@
+<!--NewTTT/FrontEndTTT/membership.html-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Membership</title>
+  <!-- Tailwind -->
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- TTT.css -->
+  <link rel="stylesheet" href="css/TTT.css" />
+
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- Header with Navigation -->
+  <header class="bg-cream text-darken">
+    <div class="flex flex-col md:flex-row items-center justify-between max-w-6xl mx-auto px-4 py-6">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-3">
+        <img src="img/TTT logo.png" alt="Turning Tide of Trauma Logo" class="h-16">
+        <span class="text-xl font-bold">Turning the Tide of Trauma</span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav :class="{ 'transform md:transform-none': !open, 'h-full': open }" class="h-0 md:h-auto flex flex-col flex-grow md:items-center pb-4 md:pb-0 md:flex md:justify-end md:flex-row origin-top duration-300 scale-y-0">
+      <!--  <a href="index.html" class="hover:underline px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:text-gray-900 focus:outline-none focus:shadow-outline">Home</a>
+        <a href="ourMission.html" class="hover:underline px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:text-gray-900 focus:outline-none focus:shadow-outline">Our Mission</a>
+        <a href="membership.html" class="hover:underline px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:text-gray-900 focus:outline-none focus:shadow-outline">Membership</a>-->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Membership Cards -->
+  <section class="py-16 px-6 sm:px-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto text-center mb-12">
+      <h2 class="text-3xl font-bold">TTT Membership Tiers</h2>
+      <p class="text-gray-600 mt-4">Choose the plan that best fits your needs and join our community.</p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3 max-w-6xl mx-auto">
+      <!-- Tier 1 -->
+	  <div class="bg-white p-6 rounded-lg shadow flex flex-col membership-card">
+        <h3 class="text-2xl font-semibold mb-2">Basic Membership</h3>
+        <p class="italic mb-4">R50/month or R500/year</p>
+        <p class="mb-4"><strong>Designed for:</strong> Independent practitioners, students, or small organisations with limited budgets.</p>
+        <ul class="list-disc list-inside text-left flex-grow">
+          <li>Access to basic directory (limited search)</li>
+          <li>View-only access to public-facing content:
+            <ul class="list-disc list-inside ml-4">
+              <li>News, views & inspiration</li>
+              <li>Survivor stories, articles, YouTube resources</li>
+            </ul>
+          </li>
+          <li>Monthly newsletter</li>
+          <li>Free public events</li>
+          <li>Basic profile listing (name, email, area)</li>
+        </ul>
+        <a href="#" class="join-btn px-10 py-3 mt-6 text-sm text-center rounded-full"> Join Us</a>
+      </div>
+
+      <!-- Tier 2 -->
+	  <div class="bg-white p-6 rounded-lg shadow flex flex-col membership-card">
+        <h3 class="text-2xl font-semibold mb-2">Standard Membership</h3>
+        <p class="italic mb-4">R150/month or R1,500/year</p>
+        <p class="mb-4"><strong>Designed for:</strong> Mid-size organisations or active trauma practitioners.</p>
+        <p class="mb-4">Everything in Basic, plus:</p>
+        <ul class="list-disc list-inside text-left flex-grow">
+          <li>Full directory access with advanced search</li>
+          <li>Full profile listing: bio, services, links</li>
+          <li>Access to peer-reviewed research</li>
+          <li>Submit events & articles</li>
+          <li>Invitations to webinars & workshops</li>
+          <li>Skills development content & CPD certificates</li>
+        </ul>
+        <a href="#" class="join-btn px-10 py-3 mt-6 text-sm text-center rounded-full">Join Us</a>
+      </div>
+
+      <!-- Tier 3 -->
+	  <div class="bg-white p-6 rounded-lg shadow flex flex-col membership-card">
+        <h3 class="text-2xl font-semibold mb-2">Premium Membership</h3>
+        <p class="italic mb-4">R300/month or R3,000/year</p>
+        <p class="mb-4"><strong>Designed for:</strong> Large organisations, NGOs, training institutions, or funded programmes.</p>
+        <p class="mb-4">Everything in Standard, plus:</p>
+        <ul class="list-disc list-inside text-left flex-grow">
+          <li>Priority directory listing</li>
+          <li>Unlimited event & resource posting</li>
+          <li>Member-only research library & toolkits</li>
+          <li>Analytics dashboard</li>
+          <li>Unlimited team logins</li>
+          <li>Event & training discounts</li>
+          <li>Co-branding & partnership opportunities</li>
+          <li>Quarterly strategy calls</li>
+        </ul>
+        <a href="#" class="join-btn px-10 py-3 mt-6 text-sm text-center rounded-full">Join Us</a>
+      </div>
+    </div>
+  </section>
+
+   <!-- Optional Add-Ons Section -->
+   <section class="mt-16 max-w-4xl mx-auto border-t pt-10">
+	<h2 class="text-3xl font-semibold mb-4 text-center">Optional Add-Ons (Cross-Tier)</h2>
+	<ul class="list-disc list-inside text-gray-700 space-y-2 max-w-3xl mx-auto">
+	  <li>One-off listing verification and boost (e.g., R300 for 3 months)</li>
+	  <li>CPD-accredited courses (separate pricing)</li>
+	  <li>Advertising on the platform for service providers, events, or training (tiered rates)</li>
+	</ul>
+  </section>
+
+  <!-- Rationale Section -->
+<section class="mt-12 max-w-4xl mx-auto border-t pt-10 text-gray-600 text-left">
+	<h2 class="text-3xl font-semibold mb-4 text-center">Rationale</h2>
+	<p class="mb-4">Tier 1 ensures inclusivity for grassroots-level providers and individuals.</p>
+	<p class="mb-4">Tier 2 provides real value for most active professionals and smaller organisations.</p>
+	<p>Tier 3 supports sustainability and value for larger entities that benefit from visibility and outreach.</p>
+  </section>
+  
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 text-center p-4 mt-12 text-sm text-gray-600">
+    &copy; 2025 Turning the Tide of Trauma. All rights reserved.
+  </footer>
+
+</body>
+</html>

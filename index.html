@@ -1,0 +1,648 @@
+<!--NewTTT/FrontEndTTT/index.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Home Page</title>
+	<!-- Tailwind -->
+	<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+	<!-- Alpine -->
+	<script type="module" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script>
+	<script nomodule src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine-ie11.min.js" defer></script>
+	<!-- AOS -->
+	<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+		
+	<!-- Poppins font -->
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+	<!-- Custom style -->
+	<link rel="stylesheet" href="css/TTT.css" />
+
+	<style>
+		.text-darken {
+			color: #01669c !important;
+		}
+		</style>
+</head>
+<body class="antialiased pt-20">
+
+
+	<!-- TTT Logo -->
+	<div x-data="{ open: false }" class="fixed top-0 left-0 z-50 w-full text-gray-700 bg-white shadow-md">
+		<div class="flex flex-col max-w-screen-xl px-8 mx-auto md:items-center md:justify-between md:flex-row">
+			<div class="flex flex-row items-center justify-between py-6">
+				<div class="relative md:mt-8">
+					<path d="M35.2574 2.24264C37.6005 -0.100501 41.3995 -0.100505 43.7426 2.24264L76.7574 35.2574C79.1005 37.6005 79.1005 41.3995 76.7574 43.7426L43.7426 76.7574C41.3995 79.1005 37.6005 79.1005 35.2574 76.7574L2.24264 43.7426C-0.100501 41.3995 -0.100505 37.6005 2.24264 35.2574L35.2574 2.24264Z" fill="#65DAFF"/> </svg>
+					<a href="#" class="relative z-50 flex items-center justify-center h-11 w-auto">
+						<img src="img/TTT logo.png" alt="Turning Tide of Trauma Logo" class="h-24"> </a>
+					</div>
+
+                <button class="rounded-lg md:hidden focus:outline-none focus:shadow-outline" @click="open = !open">
+                    <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6">
+                        <path x-show="!open" fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        <path x-show="open" fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+
+
+            <nav :class="{ 'transform md:transform-none': !open, 'h-full': open }" class="h-0 md:h-auto flex flex-col flex-grow md:items-center pb-4 md:pb-0 md:flex md:justify-end md:flex-row origin-top duration-300 scale-y-0">
+				<!-- <a class="hover:underline px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:text-gray-900 focus:outline-none focus:shadow-outline" href="ourMission.html">Our mission</a>-->
+				<!-- <a class="hover:underline px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:text-gray-900 focus:outline-none focus:shadow-outline" href="membership.html">Membership</a> -->
+				<a href="#mission" 
+				class="px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:underline hover:text-gray-900">
+				Our Mission
+				</a>
+				<a href="#boardmembers" 
+				class="px-4 py-2 mt-2 text-sm bg-transparent rounded-lg md:mt-8 md:ml-4 hover:underline hover:text-gray-900">
+				Board Members
+				</a>
+
+				<a class="login-btn px-10 py-3 mt-2 text-sm text-center bg-white text-gray-800 rounded-full md:mt-8 md:ml-4 cursor-pointer" style="background-color: #c79779";>Member Login</a>
+				<a class="login-btn px-10 py-3 mt-2 text-sm text-center text-white rounded-full md:mt-8 md:ml-4" style="background-color: #98b791;" href="signup.html"> Sign Up for FREE </a>
+			</nav>
+			  
+        </div>
+    </div>
+
+	<div class="bg-cream">
+		<div class="max-w-screen-xl px-8 mx-auto flex flex-col lg:flex-row items-start">
+			<!--Left Col-->
+			<div class="flex flex-col w-full lg:w-6/12 justify-center lg:pt-24 items-start text-center lg:text-left mb-5 md:mb-0">
+				<h4 data-aos="fade-right" data-aos-once="true" class="my-4 text-4xl font-bold leading-tight text-darken">
+					Turning the Tide of Trauma
+				</h4>
+				<p data-aos="fade-down" data-aos-once="true" data-aos-delay="300" class="leading-normal text-2xl mb-8"> A Movement for Change </p>
+				<p data-aos="fade-down" data-aos-once="true" data-aos-delay="300" class="leading-normal text-2xl mb-8"> Supporting heroes, hard workers, and helpers addressing trauma in South Africa.</p>
+				<div data-aos="fade-up" data-aos-once="true" data-aos-delay="700" class="w-full md:flex items-center justify-center lg:justify-start md:space-x-5">
+					<a href="#aboutus"
+					class="inline-block text-white text-xl font-bold rounded-full py-4 px-9 focus:outline-none transform transition hover:scale-110 duration-300 ease-in-out"
+					style="background-color: #c79779;">
+					LEARN MORE ABOUT US
+					</a>
+
+
+				<!--	<a href="#membership"
+					class="inline-block text-black text-xl rounded-full py-4 px-9 shadow-md hover:shadow-lg focus:outline-none transform transition hover:scale-110 duration-300 ease-in-out"
+					style="background-color: white;">
+									</a>-->
+
+				</div>
+			</div>
+
+			<!--Right Col-->
+			<div class="w-full lg:w-6/12 lg:-mt-10 relative" id="girl">
+				<img data-aos="fade-up" data-aos-once="true" class="w-10/12 mx-auto 2xl:-mb-20" src="img/home.png" />
+			</div>
+			</div>
+		</div>
+
+		
+		<div class="text-white -mt-14 sm:-mt-24 lg:-mt-36 z-40 relative">
+			<svg class="xl:h-40 xl:w-full" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+				<path d="M600,112.77C268.63,112.77,0,65.52,0,7.23V120H1200V7.23C1200,65.52,931.37,112.77,600,112.77Z" fill="currentColor"></path>
+			</svg>
+				</div>
+	</div>
+
+	<!-- container -->
+	<div class="container px-4 lg:px-8 mx-auto max-w-screen-xl text-gray-700 overflow-x-hidden">
+
+	<!-- Invisible anchor to scroll to -->
+		<div id="aboutus" style="position: relative; top: -100px; visibility: hidden;"></div>
+
+			<!-- About Us Section. -->
+			<div data-aos="fade-up" class="w-full px-4 sm:px-8 lg:px-20 mt-20">
+			
+				<h1 class="font-bold text-darken my-3 text-4xl text-center">
+					About Us</span>
+				</h1>	  
+		
+					<p class="mb-4">
+						<strong>Turning the Tide of Trauma (TTT) is a South African movement</strong> committed to supporting, capacitating, and connecting the individuals and organisations working to prevent, address, and heal trauma across the country.
+					</p>
+					
+					<p class="mb-4">
+						<strong>We serve those who serve</strong> — the therapists, educators, social workers, faith leaders, activists, community workers, and changemakers who stand at the frontlines of trauma prevention and care.
+					</p>
+					
+					<p class="mb-4">
+						<strong>More than a movement, TTT is a collective awakening</strong> — a growing community of professionals and partners who recognise that trauma lies at the root of much of South Africa’s pain, undermining lives and limiting potential. But we also know that, with the right support, trauma work can become a powerful source of transformation, growth, and healing.
+					</p>
+					
+					<p class="mb-4">
+						<strong>Emerging from the 2025 Turning the Tide of Trauma in South Africa Conference, the Movement was born from a shared call to action:</strong> to unite those working in the field, strengthen their capacity, and amplify the life-changing work already being done. In June 2025, TTT was formally registered as a Non-Profit Company (NPC) to give structure to this vision.
+					</p>
+					
+				</div>
+
+		<!-- First -->
+		<h6 class="font-bold text-darken my-3 text-4xl max-w-xl mx-auto text-center mt-10">What We Do</h6>
+		<div class="grid md:grid-cols-3 gap-14 md:gap-5 mt-10">
+			<div data-aos="fade-up" class="bg-white shadow-xl p-6 text-center rounded-xl">
+				<div style="background: #01669c;" class="rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-lg transform -translate-y-6">
+					<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path stroke="white" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" fill="white"/>
+					</svg>
+					
+					  
+				</div>
+				<h4 class="font-bold text-darken my-3 text-2xl text-center">Awareness & Advocacy</h4>			
+				<ul class="list-disc list-inside ml-3 space-y-2 text-left">
+					<li>Promote trauma awareness and national advocacy</li>
+					<li>Share news, insights, and stories of innovation and inspiration from the field</li>
+				</ul>
+				
+			</div>
+
+			<!-- Second -->
+			<div data-aos="fade-up" data-aos-delay="150" class="bg-white shadow-xl p-6 text-center rounded-xl">
+				<div style="background: #98b791;" class="rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-lg transform -translate-y-6">
+					<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="white" xmlns="http://www.w3.org/2000/svg">
+						<path d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+						
+					</svg>
+
+
+				</div>
+				<h6 class="font-bold text-darken my-3 text-2xl text-center">Training & Resources</h6>			
+				<ul class="list-disc list-inside ml-3 space-y-2 text-left">
+					<li style="min-height: 3em;">Facilitate professional development, skills training, and capacity-building</li>
+					<li style="min-height: 3em;">Provide access to trauma-related research, tools, and resources</li>
+				  </ul>	</div>
+
+			<!-- Third-->
+			<div data-aos="fade-up" data-aos-delay="300" class="bg-white shadow-xl p-6 text-center rounded-xl">
+				<div style="background: #f28c8c;" class="rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-lg transform -translate-y-6">
+					<svg class="w-6 h-6 text-white" viewBox="0 0 55 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M8.25 19.25C11.2836 19.25 13.75 16.7836 13.75 13.75C13.75 10.7164 11.2836 8.25 8.25 8.25C5.21641 8.25 2.75 10.7164 2.75 13.75C2.75 16.7836 5.21641 19.25 8.25 19.25ZM46.75 19.25C49.7836 19.25 52.25 16.7836 52.25 13.75C52.25 10.7164 49.7836 8.25 46.75 8.25C43.7164 8.25 41.25 10.7164 41.25 13.75C41.25 16.7836 43.7164 19.25 46.75 19.25ZM49.5 22H44C42.4875 22 41.1211 22.6102 40.1242 23.5984C43.5875 25.4977 46.0453 28.9266 46.5781 33H52.25C53.7711 33 55 31.7711 55 30.25V27.5C55 24.4664 52.5336 22 49.5 22ZM27.5 22C32.8195 22 37.125 17.6945 37.125 12.375C37.125 7.05547 32.8195 2.75 27.5 2.75C22.1805 2.75 17.875 7.05547 17.875 12.375C17.875 17.6945 22.1805 22 27.5 22ZM34.1 24.75H33.3867C31.5992 25.6094 29.6141 26.125 27.5 26.125C25.3859 26.125 23.4094 25.6094 21.6133 24.75H20.9C15.4344 24.75 11 29.1844 11 34.65V37.125C11 39.4023 12.8477 41.25 15.125 41.25H39.875C42.1523 41.25 44 39.4023 44 37.125V34.65C44 29.1844 39.5656 24.75 34.1 24.75ZM14.8758 23.5984C13.8789 22.6102 12.5125 22 11 22H5.5C2.46641 22 0 24.4664 0 27.5V30.25C0 31.7711 1.22891 33 2.75 33H8.41328C8.95469 28.9266 11.4125 25.4977 14.8758 23.5984Z" fill="white"/>
+					</svg>
+				</div>	
+				<h6 class="font-bold text-darken my-3 text-2xl text-center">Connection & Support</h6>			
+				<ul class="list-disc list-inside ml-3 space-y-2 text-left">
+					<li>Foster collaboration, peer support, and cross-sector networking</li>
+					<li>Maintain a directory of services and referral networks</li>
+				  </ul>
+				  
+			</div>
+		
+			 </div>
+			<!-- Our Approach Section -->
+			<div class="w-full px-4 sm:px-8 lg:px-20 mt-20">
+				<div class="flex flex-col md:flex-row items-start gap-8 w-full">
+				<!-- Left: Heading -->
+				<h3 data-aos="fade-up" class="font-bold text-darken text-2xl min-w-[150px]">Our Approach</h3>
+			
+				<!-- Right: Paragraphs -->
+				<div class="text-left space-y-4 text-gray-900 flex-1">
+					<p>
+						<strong>We are inclusive, collaborative, and non-prescriptive.</strong> Rather than promoting a single method or ideology, we honour the diverse voices, perspectives, and healing approaches emerging from communities across South Africa—especially those historically excluded from formal systems of care.
+					  </p>
+					  <p>
+						Whether you're working in mental health, education, justice, the arts, or grassroots activism—or whether you bring lived experience and want to contribute to a better future—<strong>there is a place for you here.</strong>
+					  </p>
+					  <p>
+						<strong>We envision a connected and resilient community of trauma practitioners and organisations,</strong> equipped to deliver impactful, accessible trauma services that help transform South Africa into a more peaceful, conscious, and flourishing society.
+					  </p>
+					  <p>
+						<strong>We invite you to join this Movement — one that supports those who support others — and together, help turn the tide of trauma in South Africa.</strong>
+					  </p>
+					  <p>
+						Through the diligent collaboration and commitment of TTT Movement members, the post-traumatic stress affecting communities can be transformed. <strong>By embracing benefit finding and post-traumatic growth, the gifts that adversity holds</strong>—if we have the courage to face it, make peace with it, and harness its power, we move forward <strong>stronger, wiser, and more conscious—as individuals, and as a nation.</strong>
+					  </p>
+					  	  
+				</div>
+	</div>
+  </div>
+
+  <div id="mission" style="position: relative; top: -100px; visibility: hidden;"></div>
+  <div class="max-w-screen-xl px-8 mx-auto flex flex-col py-20">
+	<h1 data-aos="fade-up" data-aos-once="true" class="text-4xl font-bold text-center text-darken mb-6 my-3 ">
+		Our Mission, Vision and Purpose</Var>
+	</h1>
+
+  
+	  <!-- Mission -->
+	  <div id="mission" data-aos="fade-up" class="w-full px-4 sm:px-8 lg:px-10">
+		<h4 class="font-bold text-darken my-3 text-2xl ">Mission</h4>
+		<p class="mb-4">
+		  The mission of Turning the Tide of Trauma is to support and empower trauma care providers through a collaborative platform that promotes connection, learning, and self-care—expanding access to transformative, trauma-informed services and fostering healing throughout South Africa.</p>
+	  </div>
+
+	  <!-- Vision -->
+	  <div data-aos="fade-up" class="w-full px-4 sm:px-8 lg:px-10">
+		<h4 class="font-bold text-darken my-3 text-2xl ">Vision</h4>
+		<p class="mb-4">
+		  Our vision is a trauma-informed South Africa where every individual and community has access to high-quality, compassionate support, enabling healing, resilience, and lasting transformation.
+		</p>
+	  </div>
+  
+	  <!-- Purpose -->
+	  <div data-aos="fade-up" class="w-full px-4 sm:px-8 lg:px-10">
+		<h4 class="font-bold text-darken my-3 text-2xl ">Purpose</h4>
+		<p class="mb-4">
+		  The Movement to Turn the Tide of Trauma exists to unite and support trauma-focused individuals and organisations in South Africa through collaboration, capacity-building, and shared learning.
+		</p>
+	  </div>
+  
+	
+  
+	  <!-- Guiding Principles -->
+	  <div data-aos="fade-up" class="w-full px-4 sm:px-8 lg:px-20 mt-10">
+		<h1 class="font-bold text-darken my-3 text-4xl text-center"> Guiding Principles and Values</h4>
+		<ul class="list-disc list-inside text-gray-900 mb-6 space-y-1 mt-10">
+		  <li><span class="font-semibold" style="color:#98b791">Accessibility</span> – Ensuring trauma support is available to all, especially under-resourced communities.</li>
+		  <li><span class="font-semibold" style="color:#98b791">Inclusivity</span> – Embracing diversity and fostering a welcoming, respectful environment.</li>
+		  <li><span class="font-semibold" style="color:#98b791">Empowerment</span> – Believing in the agency of individuals and communities to lead their own healing.</li>
+		  <li><span class="font-semibold" style="color:#98b791">Compassion</span> – Leading with empathy, care, and sensitivity in all interactions.</li>
+		  <li><span class="font-semibold" style="color:#98b791">Hope</span> – Uplifting individuals and communities with a vision of healing, recovery, and resilience.</li>
+		</ul>
+		<p class="text-gray-900">
+		  We are a movement built on compassion, empowerment, inclusivity, and integrity. We engage with one another as respectful peers, uphold trauma-informed and evidence-based practices, and honour the dignity of all we serve. Our work is community-driven and justice-oriented, guided by empathy, professionalism, and a steadfast belief in the capacity for healing. We strive to inspire hope, nurture recovery, and foster meaningful transformation in individuals, families, and society as a whole.
+		</p>
+	  </div>
+  </div>
+
+  <div id="boardmembers" style="position: relative; top: -100px; visibility: hidden;"></div>
+
+
+  <!-- Our Board Members Section -->
+	<div class="bg-white">
+		<div class="max-w-screen-xl px-8 mx-auto flex flex-col items-center py-20">
+			<h1 data-aos="fade-up" data-aos-once="true" class="text-4xl font-bold text-darken mb-6 my-3 ">
+				Our Board Members
+			</h1>
+			<p data-aos="fade-up" data-aos-once="true" data-aos-delay="200" class="container px-4 lg:px-20 mx-auto max-w-screen-xl text-gray-700 overflow-x-hidden">
+				Meet the dedicated leaders driving the Turning the Tide of Trauma movement forward, bringing expertise, passion, and commitment to healing and transformation across South Africa.
+			</p>
+		</div>
+		
+		<div class="text-white -mt-14 sm:-mt-24 lg:-mt-36 z-40 relative">
+			<svg class="xl:h-40 xl:w-full" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+				<path d="M600,112.77C268.63,112.77,0,65.52,0,7.23V120H1200V7.23C1200,65.52,931.37,112.77,600,112.77Z" fill="currentColor"></path>
+			</svg>
+		</div>
+	</div>
+  <!-- Board Members Section -->
+	<div class="container px-4 lg:px-8 mx-auto max-w-screen-xl text-gray-700 py-5">
+		
+		<!-- Board Member Cards Grid -->
+		<div class="flex flex-col gap-8">
+
+			<!-- CPN -->
+			<div data-aos="fade-up" data-aos-delay="100" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #98b791;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #98b791;">
+						CPN
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">  CPN</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							C is the founder of the Valued Citizens Initiative (2001), a social
+							enterprise advancing citizenship education, leadership, and social work practice across
+							South Africa, Lesotho, and Malawi. With a background in social sciences, communication,
+							and public relations, she has designed and led programmes that have trained over 7,600
+							educators and 3,700 social work practitioners, reaching more than 1.6 million learners and
+							more than 21350 family members. Passionate about building identity and resilience, Carole
+							values innovation and has developed effective creative tools such as My Valued Diary and
+
+							five art books emanating from the Sondela Open Dialogue programme. Honoured with
+							France’s National Order of Merit and Legion of Honour, she continues to drive
+							transformative social impact.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- CG -->
+			<div data-aos="fade-up" data-aos-delay="100" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #f28c8c;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #f28c8c;">
+						CG
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">Caroline Green</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							C has served in the education sector for the past 30 years, primarily as an
+							English teacher and student counsellor. She currently works for
+							the Roedean Academy where she strives to make a difference in the lives of disadvantaged
+							youth. Moreover, Caroline founded a small business, Butterfly Formations, which offers Life
+							Coaching and Motivational Talks. Her mission is to assist her clients to discover their Unique
+							Life Purpose and fulfil their Potential. Caroline was recognised for her book, Butterfly
+							Moments: Encouraging Encounters at an Inner City School, in a Motion passed by the South
+							African parliament.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- CR -->
+			<div data-aos="fade-up" data-aos-delay="100" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #01669c;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #01669c;">
+						CR
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">CR</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							C has 28 years of experience spanning the child and youth care, education, youth
+							development, and criminal justice sectors, Christo has dedicated his career to supporting
+							vulnerable children, young people, and families. He has held numerous leadership roles,
+							including as Director of James House Child and Youth Care Centre, National Youth
+							Development Outreach, and as Development Manager at St George’s Home and City Year
+
+							South Africa. Passionate about trauma resolution, he currently serves as Board Secretary of
+							LifeSpheres South Africa and is also a Board member of LifeSpheres USA. Skilled in
+							organisational leadership, fundraising, and programme innovation, he is committed to
+							fostering value-driven partnerships and empowering others to thrive.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- DR -->
+			<div data-aos="fade-up" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #98b791;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #98b791;">
+						DR
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">DR</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							D is a certified life coach and the founder of Impact Life Coaching, with over 20 years of entrepreneurial experience. Drawing on her own journey through challenges and triumphs, Delene specialises in trauma recovery, leadership development, and adult ADHD strategies, helping individuals and communities achieve meaningful transformation. Her approach combines science-based coaching, neuroscience-informed strategies, and lived experience, ensuring practical, measurable results. Known for her authenticity, empathy, and results-driven methods, Delene inspires clients to cultivate balance, build resilience, and embrace a future-focused mindset. Passionate about sports, the outdoors, and holistic wellness, she channels her belief in human potential into creating lasting transformation.
+						</p>
+					</div>
+				</div>
+			</div>
+			<!-- SO -->
+			<div data-aos="fade-up" data-aos-delay="300" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #c79779;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #c79779;">
+						DR
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">SO</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							S is the Director of Clinical Services at the Teddy Bear Foundation, where she
+							has worked since 2000. A recognised leader in the field of child abuse, she developed and
+							expanded the Foundation’s clinical and diversion programmes, including South Africa’s
+							pioneering diversion programme for young sex offenders. She holds a PhD in child abuse
+							and authored Children Who Sexually Abuse Other Children. Shaheda serves on numerous
+							national task teams and committees on child protection, gender-based violence, trafficking,
+
+							and diversion. She regularly presents at local and international conferences, contributes to
+							academic publications, provides expert court testimony, and appears in the media. Widely
+							respected for her expertise and advocacy, she continues to shape child protection policy
+							and practice in South Africa, and has won numerous national and international awards for
+							her pioneering work.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- LS -->
+			<div data-aos="fade-up" data-aos-delay="100" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #01669c;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #01669c;">
+						DR
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">LS</h3>
+						<p class="text-lg font-semibold text-green mb-4">Director</p>
+						<p class="text-gray-700 leading-relaxed">
+							L is a driven and ambitious young change-maker passionate about improving youth
+							mental health and wellness. Her participation in the LifeSpheres PeerCommunity CoCare
+							programme sparked her interest in trauma resolution, inspiring her to explore innovative
+							ways to foster resilience and healing. Dedicated to promoting compassion and
+							understanding of trauma-related issues, she strives to support individuals while creating
+							meaningful community impact. She plans to pursue a Bachelor of Social Sciences degree to
+							strengthen her knowledge and skills for lasting change. With determination and hope,
+							Lubelihle envisions empowered, thriving South African communities and a brighter future
+							beyond.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- OM -->
+			<div data-aos="fade-up" data-aos-delay="600" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #f28c8c;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #f28c8c;">
+						OM
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2"> OM </h3>
+						<p class="text-lg font-semibold text-green mb-4">Director & Treasurer</p>
+						<p class="text-gray-700 leading-relaxed">
+							OM is a Director and Treasurer at Turning the Tide of Trauma (TTT), where
+							she combines her passion for financial management with a commitment to making a
+							positive impact. Currently studying Financial Accounting at the University of the Western
+							Cape, Orlin brings both knowledge and heart to her role. Beyond her professional work, she
+							is deeply involved in community initiatives, supporting HIV/AIDS awareness and wellbeing
+							programmes on campus, as well as contributing to the Christian non-profit organization,
+							SEASONS. Orlin believes that meaningful change comes from careful stewardship and a
+							compassionate approach, both in her work and in her community.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			
+
+			<!-- DC -->
+			<div data-aos="fade-up" data-aos-delay="700" class="bg-white shadow-xl p-8 rounded-xl border-l-4" style="border-left-color: #c79779;">
+				<div class="flex items-start space-x-6">
+					<div class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background-color: #c79779;">
+						DC
+					</div>
+					<div class="flex-1">
+						<h3 class="text-2xl font-bold text-darken mb-2">DC</h3>
+						<p class="text-lg font-semibold text-green mb-4">Founding Member and Consultant</p>
+						<p class="text-gray-700 leading-relaxed">
+							D is passionate about facilitating human potential. She is the Founder and CEO of
+							LifeSpheres, a nonprofit dedicated to trauma recovery and resilience. Drawing from over 20
+							years of experience and education in psychology, the human potential movement, and her
+							work as an Applied Metapsychology and Traumatic Incident Reduction practitioner and
+							trainer, she developed the PeerCommunity CoCare Programme. She founded LifeSpheres to
+							steward the fidelity and expansion of the programme and establish it as a recognised and
+							scalable solution for effectively addressing unresolved trauma. Her work has advanced
+							trauma healing, mental wellbeing, and community empowerment in South Africa, the
+							United States, Canada, Haiti, Turkey, and Uganda.</p>
+						</div>
+					</div>
+				</div>
+				</div>
+				</div>
+				
+
+
+	<!-- container -->
+	<footer class="mt-32" style="background-color: #FFF2E1;">
+		<div class="flex flex-col items-center text-black px-4 sm:px-36 py-12">
+		  <div class="flex flex-row items-center justify-center whitespace-nowrap">
+			<h1 class="font-bold text-xl pr-5 z-50">Turning the Tide of Trauma</h1>
+			<span class="border-l border-gray-500 text-sm pl-5 font-semibold">
+			  A South African Movement for Healing & Resilience
+			</span>
+		  </div>
+	  
+		  <div class="pb-6 pt-10 max-w-lg mx-auto">
+			<div class="flex items-start space-x-4">
+			  <label for="feedback" class="whitespace-nowrap font-semibold text-gray-700 pt-2">
+				Leave us feedback
+			  </label>
+			  <div class="flex flex-1 sm:space-x-3 space-x-0 space-y-3 sm:space-y-0 flex-col sm:flex-row">
+				<textarea
+				  id="feedback"
+				  placeholder="Your feedback"
+				  rows="2"
+				  class="flex-grow border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+				  required
+				></textarea>
+				<button
+				  type="submit"
+				  class="text-white w-40 sm:w-auto font-semibold px-5 py-2 rounded-full"
+				  style="background: #98b791"
+				>
+				  Submit
+				</button>
+			  </div>
+			</div>
+		  </div>
+		  
+		
+	  
+		<!--  <div class="text-center text-sm text-gray-700 space-x-4">
+			<a href="directory_disclaimer.html" class="hover:text-black"> * Directory Disclaimer *</a>
+		  </div>
+		-->
+	  
+		  <div class="text-center text-gray-500 mt-5">
+			<p class="text-sm">&copy; 2025 Turning the Tide of Trauma — South Africa</p>
+		  </div>
+		</div>
+	  </footer>
+	  
+	<!-- AOS init -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+    	AOS.init();
+    </script>
+
+<!-- Login Modal -->
+<div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+	<div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+	  <button id="closeModalBtn" class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 focus:outline-none text-3xl leading-none">&times;</button>
+	  <h2 class="text-2xl font-semibold mb-4 text-center">Member Login</h2>
+		<form id="loginForm" class="space-y-4">
+		<div>
+		  <label for="email" class="block text-gray-700 font-medium mb-1">Email address</label>
+		  <input
+			type="email"
+			id="email"
+			name="email"
+			required
+			placeholder="name@gmail.com"
+			class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+		  />
+		  <p id="emailError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid organization email.</p>
+		</div>
+		<div>
+		  <label for="password" class="block text-gray-700 font-medium mb-1">Password</label>
+		  <input
+			type="password"
+			id="password"
+			name="password"
+			required
+			placeholder="Your password"
+			class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+		  />
+		</div>
+		<button
+		  type="submit"
+		  class="w-full bg-pink-400 hover:bg-pink-500 text-white font-semibold py-2 rounded transition"
+		>
+		  Login
+		</button>
+	  </form>
+	</div>
+  </div>
+  <script>
+  // Handle opening and closing of the Login Modal
+  document.addEventListener("DOMContentLoaded", () => {
+    const loginBtns = document.querySelectorAll(".login-btn"); // all login buttons
+    const loginModal = document.getElementById("loginModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Open the modal when "Member Login" is clicked
+    loginBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        // Prevent triggering on the Sign Up button
+        if (btn.textContent.includes("Sign Up")) return;
+        loginModal.classList.remove("hidden");
+      });
+    });
+
+    // Close modal when "×" is clicked
+    closeModalBtn.addEventListener("click", () => {
+      loginModal.classList.add("hidden");
+    });
+
+    // Also close modal if user clicks the dark background
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) loginModal.classList.add("hidden");
+    });
+  });
+</script>
+
+ 
+ <!-- Supabase -->
+<script src="https://unpkg.com/@supabase/supabase-js"></script>
+<script>
+  // ✅ Initialize Supabase client
+  const SUPABASE_URL = 'https://yfspyudakffkrmholudj.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlmc3B5dWRha2Zma3JtaG9sdWRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk4NDI3ODIsImV4cCI6MjA3NTQxODc4Mn0.inTuhNes5OwlJFIKMgr8VN_2RkedvbdtMujWjA_WFNE';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ✅ Handle login
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById('loginForm');
+    if (!form) {
+      console.error("Login form not found!");
+      return;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.email.value.trim();
+      const password = e.target.password.value.trim();
+
+      if (!email || !password) {
+        alert('Please fill in both fields.');
+        return;
+      }
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        alert("Login failed: " + error.message);
+        return;
+      }
+
+      alert("Login successful!");
+      window.location.href = "dashboard.html"; // redirect
+    });
+  });
+</script>
+
+</body>
+</html>

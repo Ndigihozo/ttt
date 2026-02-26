@@ -1,0 +1,305 @@
+
+/* ================================
+   Turning the Tide of Trauma - CSS
+   NewTTT/FronfEndTTT/css/TTT.css
+   ================================ */
+
+   .bg-cream {
+   background-color: #FFF2E1;
+   }
+   
+   
+   body {
+   font-family: 'Poppins', sans-serif;
+   }
+   
+   .bg-yellow-500 {
+   background-color: #c79779;
+   }
+   .text-yellow-500 {
+   color: #c79779;
+   }
+   
+   .text-pink{
+   color:#f28c8c
+   }
+   .floating {
+   animation-name: floating;
+   animation-duration: 3s;
+   animation-iteration-count: infinite;
+   animation-timing-function: ease-in-out;
+   }
+   @keyframes floating {
+   0% { transform: translate(0, 0px); }
+   50% { transform: translate(0, 8px); }
+   100% { transform: translate(0, -0px); }
+   }
+   .floating-4 {
+   animation-name: floating;
+   animation-duration: 4s;
+   animation-iteration-count: infinite;
+   animation-timing-function: ease-in-out;
+   }
+   @keyframes floating-4 {
+   0% { transform: translate(0, 0px); }
+   50% { transform: translate(0, 8px); }
+   100% { transform: translate(0, -0px); }
+   }
+ 
+   
+   .text-green{
+   color:#98b791;
+   }
+   
+   html {
+   scroll-behavior: smooth;
+   }
+   
+   #aboutus {
+   scroll-margin-top: 100px;
+   }
+   /* Fonts */
+   
+   h1, h2, h3, h4, h5, h6 {
+   font-family: 'Montserrat', sans-serif;
+   font-weight: 700;
+   }
+   
+   .subheading {
+   font-family: 'Raleway', sans-serif;
+   font-weight: 500;
+   }
+   
+   body, p, li{
+   font-family: 'Open Sans', sans-serif;
+   font-weight: 400;
+   }
+   
+   strong{
+   font-weight: 700;
+   }
+   
+   .font-montserrat {
+   font-family: 'Montserrat', sans-serif !important;
+   font-weight: 700;
+   }
+   .membership-card {
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+   }
+   .membership-card:hover {
+   transform: scale(1.05);
+   box-shadow: 0 10px 15px rgba(242, 140, 140, 0.3);
+   }
+   .join-btn {
+   background-color: #f28c8c;
+   color: white;
+   transition: background-color 0.3s ease;
+   }
+   .join-btn:hover {
+   background-color: #e57474;
+   }
+   
+   .overlay {
+   position: absolute;
+   inset: 0;
+   background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6));
+   border-radius: 0.5rem; /* matches rounded-lg */
+   z-index: 5;
+   
+   }
+   
+   ul {
+   list-style-position: outside;   /* bullets outside */
+   padding-left: 1.25em;           /* space for bullet + some margin */
+   }
+   
+   ul li {
+   text-indent: -1.25em;           /* pulls first line back to show bullet */
+   padding-left: 1.25em;           /* second+ lines start here, aligned */
+   }
+   /* Sidebar Button Styling (uses same font as body: Open Sans) */
+.nav-link {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400; /* matches your body text */
+  color: #2d2d2d;
+  background-color: transparent;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.nav-link:hover {
+  background-color: rgba(152, 183, 145, 0.25); /* soft green transparency */
+  color: #01669c; /* blue accent */
+}
+
+/* Active effect */
+.nav-link:active {
+  background-color: rgba(152, 183, 145, 0.45);
+  color: #01669c;
+}
+
+/* Selected (when clicked via JS) */
+.nav-link.active {
+  background-color: rgba(152, 183, 145, 0.5);
+  color: #01669c;
+}
+
+
+/* Sidebar navigation links */
+.nav-link {
+  color: #000 !important;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(152, 183, 145, 0.25); /* soft green hover */
+  color: #01669c !important; /* your theme blue */
+}
+
+/* Profile dropdown text */
+#profileMenu {
+  color: #000 !important;
+}
+
+#profileMenu p, #profileMenu button {
+  color: #000 !important;
+}
+
+/* Buttons with color still keep white text */
+#logoutBtn,
+#editProfileBtn,
+#logoutBtnDropdown,
+#acceptDisclaimer {
+  color: white !important;
+}
+
+
+/* Feedback review card hover */
+#contentArea div:hover {
+  transform: translateY(-3px);
+  transition: transform 0.3s ease;
+}
+
+/* =====================================
+   Turning the Tide Dashboard Theme
+   ===================================== */
+
+
+
+/* Headings (TTT Blue) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif !important;
+  color: #01669c !important;
+}
+
+/* Sidebar background and text */
+aside {
+  background-color: #ffffff !important;
+  color: #000 !important;
+  border-right: 2px solid #f0dfca;
+}
+
+
+
+/* Sidebar hover + active states */
+.nav-link:hover {
+  background-color: rgba(152, 183, 145, 0.3); /* soft green highlight */
+  color: #01669c !important;
+  font-weight: 600;
+}
+
+/* Active section (optional highlight) */
+.nav-link.active {
+  background-color: rgba(152, 183, 145, 0.5);
+  color: #01669c !important;
+}
+
+#logoutBtn:hover {
+  background-color: #e57474 !important;
+}
+
+/* Feedback cards */
+#contentArea div {
+  background-color: #ffffff;
+  border: 1px solid #e8dccc;
+}
+
+#contentArea h2 {
+  color: #01669c !important;
+  font-weight: 700;
+}
+
+#contentArea p {
+  color: #333 !important;
+}
+
+/* ===============================
+   Dashboard Main Page Styling
+   =============================== */
+
+
+/* Main title (keep TTT Blue) */
+main h1, #sectionTitle {
+  color: #01669c !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* Bubble (content) cards */
+.dashboard-bubble {
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-bubble:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Bubble colors */
+.bubble-green {
+  background-color: #e8f2e8; /* light mint */
+  border-left: 6px solid #98b791;
+}
+
+.bubble-pink {
+  background-color: #fdeaea; /* light blush */
+  border-left: 6px solid #f28c8c;
+}
+
+.bubble-tan {
+  background-color: #f8e9db; /* light taupe beige */
+  border-left: 6px solid #c79779;
+}
+
+/* Text inside bubbles */
+.dashboard-bubble h3 {
+  color: #01669c;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-bubble p {
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Section description paragraph */
+.section-description {
+  color: #555;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+/* Optional: Make bubbles gently appear in a staggered layout */
+.dashboard-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}

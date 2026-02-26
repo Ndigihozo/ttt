@@ -1,0 +1,114 @@
+<!--NewTTT/FrontEndTTT/signup.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+  <title>Sign Up - Become a Member</title> 
+
+  <!-- Tailwind -->
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+
+  <!-- Supabase -->
+  <script src="https://unpkg.com/@supabase/supabase-js"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://yfspyudakffkrmholudj.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlmc3B5dWRha2Zma3JtaG9sdWRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk4NDI3ODIsImV4cCI6MjA3NTQxODc4Mn0.inTuhNes5OwlJFIKMgr8VN_2RkedvbdtMujWjA_WFNE';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById('signupForm');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("userEmail").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+        if (password !== confirmPassword) {
+          alert("❌ Passwords do not match!");
+          return;
+        }
+
+        // 🔹 Sign up user (no confirmation email)
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: null, // disable confirmation email
+            data: { full_name: fullName }
+          }
+        });
+
+        if (error) {
+          if (error.message.includes("User already registered")) {
+            alert("⚠️ This email is already registered. Please log in instead.");
+            window.location.href = "index.html"; // Redirect to login
+          } else {
+            alert("❌ Signup failed: " + error.message);
+          }
+          return;
+        }
+
+        alert("✅ Signup successful! You can now log in.");
+        window.location.href = "index.html"; // ✅ redirect to login page
+      });
+    });
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white text-center shadow-sm border-b border-gray-200 py-6">
+    <h1 class="text-3xl font-bold mb-2">Become a Member</h1>
+    <p class="text-gray-600">Fill out the information below to join our community.</p>
+  </header>
+
+  <!-- Main Form -->
+  <main class="flex-1 flex justify-center items-center">
+    <div class="relative bg-white border border-gray-300 rounded-lg shadow-lg p-8 w-full max-w-md">
+      <img src="img/signup.png" alt="Background" class="absolute inset-0 w-full h-full object-cover opacity-20 rounded-lg -z-10" />
+      
+      <form id="signupForm" class="space-y-4 relative z-10">
+        <div>
+          <label for="fullName" class="block text-sm font-medium mb-1">Full Name</label>
+          <input type="text" id="fullName" required placeholder="Your full name"
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <div>
+          <label for="userEmail" class="block text-sm font-medium mb-1">Email</label>
+          <input type="email" id="userEmail" required placeholder="you@example.com"
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="password" required placeholder="Create a password"
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="block text-sm font-medium mb-1">Confirm Password</label>
+          <input type="password" id="confirmPassword" required placeholder="Confirm your password"
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+
+        <button type="submit"
+                class="w-full bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 rounded transition">
+          Sign Up
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 text-sm py-6">
+    &copy; 2025 Turning the Tide of Trauma. All rights reserved.
+  </footer>
+</body>
+</html>
